@@ -109,7 +109,7 @@ $('.stage').ontouchend=e=>{
   if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)) display(pos-Math.sign(dx))
   start=null
 }
-const url=new URL('./',location.href).href
+const url='https://johnsonjjy.github.io/xunmeng-photos/'
 $('#share').onclick=async()=>{
   if(navigator.share&&!wx){try{await navigator.share({title:'寻梦 · 12月华南片区年会',url});return}catch(e){if(e.name==='AbortError')return}}
   $('#url').value=url;show(sharing)

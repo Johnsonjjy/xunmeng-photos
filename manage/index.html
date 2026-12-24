@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, noarchive, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>上传照片 · 寻梦影像管理</title><link rel="icon" href="../assets/star.svg">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="admin.css">
+<script src="publish.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="head"><div class="brand"><img width="33" height="33" alt="" src="../assets/star.svg">寻梦影像 <span>管理</span></div><a class="sub" href="../" target="_blank" rel="noopener">查看相册 ↗</a></header>
+<main>
+<div class="title"><img src="../assets/cover-sm.webp" alt=""><div><h1>12月华南片区年会</h1><p>管理照片 · 仅限相册所有者</p></div></div>
+<div id="wx" hidden>在微信中可预览和选片。发布时建议复制管理页链接，在 Safari 或系统浏览器中打开。</div>
+<section class="card">
+<h2>上传照片</h2>
+<p>照片会在当前设备上加好「寻梦」水印。仅发布处理后的图片，原片不会上传。</p>
+<label class="label" for="group">照片分组</label>
+<input type="text" id="group" value="年会现场" maxlength="14" autocomplete="off" list="presets"><datalist id="presets"><option value="年会现场"><option value="合影"><option value="舞台瞬间"><option value="签到留影"></datalist>
+<label class="drop" id="drop">
+<input type="file" id="pick" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="5"/><circle cx="11" cy="12" r="2.1"/><path d="m4 23 6-5 4 3 6-7 8 8"/></svg>
+<strong>从相册选择照片</strong><small>每次最多 20 张 · 单张不超过 30 MB</small>
+</label>
+<div class="row" id="clearrow" hidden><b id="selected"></b><button id="clear">清空待发布</button></div>
+<div id="queue"></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<p id="notes">支持 JPG、PNG、WebP 和浏览器能解码的 HEIC。长边最多保留 3840 像素。</p>
+</section>
+<section class="card" id="publishPanel">
+<h2>发布到相册</h2>
+<p>可使用批量直传，或选择「官网提交」用 GitHub 登录。发布后任何人都能查看、下载和转发照片。GitHub 公开仓库的历史版本可能保留已撤下的照片。</p>
+<div class="tabs"><button id="direct" aria-pressed="true">批量直传</button><button id="manual" aria-pressed="false">官网提交</button></div>
+<div id="apiMode">
+<details id="instructions"><summary>首次使用 · 如何设置发布权限？</summary>
+<ol>
+<li>用 Johnsonjjy 登录 GitHub，打开下方授权设置。只选 <b>Only select repositories</b>，勾选 <b>xunmeng-photos</b>。</li>
+<li>确认仅为本仓库设置 <b>Contents → Read and write</b>，保留默认只读 Metadata。选择较短有效期，点 Generate token。</li>
+<li>仅在自己的设备上使用此细粒度令牌。粘贴到下面后点击连接。不要填写账号密码，也不要把令牌发给任何人。</li>
+</ol>
+<a class="textlink" href="https://github.com/settings/personal-access-tokens/new?name=Xunmeng%20photos&amp;target_name=Johnsonjjy&amp;contents=write&amp;expires_in=7" target="_blank" rel="noopener noreferrer">在 GitHub 设置发布权限 ↗</a>
+</details>
+<div id="login"><label class="label" for="permission">GitHub 细粒度令牌</label><div class="loginrow"><input id="permission" type="password" inputmode="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button id="connect" class="sub">连接</button></div>
+<p>仅在当前页面内存中使用，直连 api.github.com。关闭或刷新页面即清除。也可以选择官网提交，无需令牌。</p></div>
+<div class="row" id="logged" hidden><b>已连接 · Johnsonjjy</b><button id="exit">断开</button></div>
+<div id="notice" role="status"></div><progress id="progress" hidden></progress>
+<button id="publish" disabled class="primary wide">发布照片</button>
+</div>
+<div id="webMode" hidden>
+<ol><li>在上方预览区逐张点「保存发布文件」，保存到手机的「文件」或电脑下载目录。保留以 <b>xm-</b> 开头的文件名。</li>
+<li>前往 GitHub 官网并登录自己的账号，选择 <b>choose your files</b> 或「选择文件」，只选择上述带水印的 JPG 文件。请勿从系统相册选取原片。</li><li>点 <b>Commit changes</b> 提交到 main。稍后刷新相册，照片会按文件名自动归入对应分组。</li></ol>
+<a class="primary wide" target="_blank" rel="noopener noreferrer" href="https://github.com/Johnsonjjy/xunmeng-photos/upload/main/photos">前往 GitHub 提交 ↗</a>
+</div>
+</section>
+<section id="library" class="card"><div class="row"><h2>已发布照片</h2><button id="refresh">刷新</button></div><p id="current">正在读取相册…</p><div id="online"></div></section>
+<p class="bottom">寻梦影像 · 照片管理</p>
+</main>
+</div></body></html>
