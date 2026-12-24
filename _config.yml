@@ -1,0 +1,6 @@
+title: 寻梦影像
+baseurl: /xunmeng-photos
+url: https://johnsonjjy.github.io
+encoding: utf-8
+exclude:
+  - README.md
