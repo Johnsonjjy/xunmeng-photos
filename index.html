@@ -1,0 +1,57 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,noarchive">
+<title>寻梦 · 12月华南片区年会 | 现场相册</title>
+<meta name="description" content="寻梦她经济，定义本来美。浏览、收藏和保存华南片区年会照片。">
+<meta property="og:title" content="寻梦 · 12月华南片区年会"><meta property="og:image" content="{{ '/assets/cover.jpg' | absolute_url }}">
+<link rel="icon" href="assets/star.svg"><link rel="stylesheet" href="assets/style.css">
+<script src="assets/gallery.js" defer></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 12H3.5v7A2 2 0 0 0 5.5 21h13a2 2 0 0 0 2-2v-7H19"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21.3l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12Z" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 3v18M3 7l4-4 4 4m6 14V3m-4 14 4 4 4-4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h4l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+</defs></svg>
+<header class="wrap head"><div class="brand"><img src="assets/star.svg" width="36" height="36" alt="">寻梦影像 <span>XUNMENG</span></div>
+<button class="sub" id="share"><svg><use href="#i-share"/></svg>分享相册</button></header>
+<main class="wrap">
+<picture class="banner"><source srcset="assets/cover-sm.webp" media="(max-width:740px)" type="image/webp"><img src="assets/cover.jpg" width="2528" height="960" fetchpriority="high" alt="寻梦她经济，定义本来美 · 12月华南片区年会"></picture>
+{% assign collection = site.static_files | sort: 'name' | reverse %}
+{% assign n = 0 %}{% assign onames = '' %}
+{% for file in collection %}{% if file.path contains '/preview/' %}{% assign onames = onames | append: file.name | append: '|' %}{% endif %}{% endfor %}
+{% for file in collection %}{% assign prefix = file.name | slice: 0,3 %}{% if file.path contains '/photos/' and file.extname == '.jpg' and prefix == 'xm-' %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+<div class="intro"><div><h1>寻梦 · 12月华南片区年会</h1><p>寻梦她经济，定义本来美<span class="sep"></span><span class="total"><svg><use href="#i-camera"/></svg>{{ n }} 张照片</span></p></div>
+<button class="primary" id="slide"><svg><use href="#i-play"/></svg><span>{% if n > 1 %}播放幻灯片{% else %}查看大图{% endif %}</span></button></div>
+<section id="tools" aria-label="相册筛选"><nav id="groups" aria-label="相册分组"><button aria-pressed="true" data-filter="all">全部照片</button></nav>
+<button class="flat" id="sort" hidden><svg><use href="#i-sort"/></svg><span>最新在前</span></button></section>
+<section id="gallery" class="grid {% if n == 1 %}single{% endif %}" aria-label="活动照片">
+{% for file in collection %}{% assign prefix = file.name | slice: 0,3 %}{% if file.path contains '/photos/' and file.extname == '.jpg' and prefix == 'xm-' %}
+{% assign thumb = file.name | replace: '.jpg', '.webp' %}{% assign parts = file.name | split: '-' %}
+<article data-file="{{ file.name | escape }}"><a class="photo" href="photos/{{ file.name | url_encode }}" target="_blank" rel="noopener">
+<img src="{% if onames contains thumb %}preview/{{ thumb | url_encode }}{% else %}photos/{{ file.name | url_encode }}{% endif %}" width="{{ parts[3] | escape }}" height="{{ parts[4] | escape }}" alt="寻梦年会现场照片" loading="lazy" decoding="async"></a></article>
+{% endif %}{% endfor %}
+</section>
+<div id="empty" hidden><svg><use href="#i-heart"/></svg><h2>还没有收藏照片</h2><p>点击照片上的爱心，收藏会保存在当前浏览器。</p></div>
+{% if n == 0 %}<div class="wait">年会照片即将上线</div>{% endif %}
+<footer><span></span><img src="assets/star.svg" width="21" alt="">寻梦影像<span></span></footer>
+</main>
+<dialog id="viewer" aria-label="照片大图">
+<div class="vtop"><button class="circle" aria-label="关闭" id="close"><svg><use href="#i-x"/></svg></button><div id="count"></div><button class="circle heart" aria-label="收藏" id="love"><svg><use href="#i-heart"/></svg></button></div>
+<div class="stage"><img alt="年会大图" id="big"><span id="state" role="status"></span></div>
+<button class="circle prev" aria-label="上一张"><svg><use href="#i-prev"/></svg></button><button class="circle next" aria-label="下一张"><svg><use href="#i-prev"/></svg></button>
+<div class="vfoot"><button class="flat" id="auto">暂停播放</button><span id="hold" hidden>长按大图保存到相册</span><a class="primary" id="save" download><svg><use href="#i-download"/></svg>下载高清照片</a></div>
+</dialog>
+<dialog id="sharing" aria-label="分享相册"><button class="flat" aria-label="关闭分享" id="dismiss"><svg><use href="#i-x"/></svg></button><h2>分享相册</h2><p>复制下方链接发给微信好友，点开就能查看照片。</p><input readonly aria-label="相册链接" id="url"><button class="primary" id="copy">复制链接</button></dialog>
+<output hidden id="tip"></output>
+</body></html>
